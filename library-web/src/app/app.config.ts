@@ -49,6 +49,22 @@ const LibraryPreset = definePreset(Aura, {
           focusColor: '{primary.800}',
         },
       },
+      // Sombre : primaire éclairci (violet.400 : 6,6:1 sur le fond sombre) et texte foncé dessus (6,6:1) ;
+      // un texte blanc sur violet.400 n'atteindrait que 2,7:1.
+      dark: {
+        primary: {
+          color: '{primary.400}',
+          contrastColor: '{surface.900}',
+          hoverColor: '{primary.300}',
+          activeColor: '{primary.200}',
+        },
+        highlight: {
+          background: 'color-mix(in srgb, {primary.400}, transparent 84%)',
+          focusBackground: 'color-mix(in srgb, {primary.400}, transparent 76%)',
+          color: 'rgba(255,255,255,.87)',
+          focusColor: 'rgba(255,255,255,.87)',
+        },
+      },
     },
   },
   // Contraste AA (design system, 2026-11-26) : le texte `warn` / `success` d'Aura est sous 4,5:1. Fonds et bordures inchangés.
@@ -57,6 +73,9 @@ const LibraryPreset = definePreset(Aura, {
     message: {
       warn: { color: 'light-dark({yellow.800}, {yellow.500})' },
       success: { color: 'light-dark({green.800}, {green.500})' },
+      // Sombre : error / info d'Aura (red.500 / blue.500) restent sous 4,5:1 sur leur fond teinté.
+      error: { color: 'light-dark({red.600}, {red.400})' },
+      info: { color: 'light-dark({blue.600}, {blue.400})' },
     },
     toast: {
       warn: {
@@ -67,6 +86,8 @@ const LibraryPreset = definePreset(Aura, {
         color: 'light-dark({green.800}, {green.500})',
         detailColor: 'light-dark({green.800}, {green.500})',
       },
+      error: { color: 'light-dark({red.600}, {red.400})' },
+      info: { color: 'light-dark({blue.600}, {blue.400})' },
     },
   },
 });
@@ -95,7 +116,14 @@ export const appConfig: ApplicationConfig = {
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
     ),
     provideAuthInitializer(),
-    providePrimeNG({ theme: { preset: LibraryPreset }, translation: FRENCH_TRANSLATION }),
+    providePrimeNG({
+      theme: {
+        preset: LibraryPreset,
+        // Mode sombre piloté par la classe posée par ThemeService, jamais par le seul réglage du système.
+        options: { darkModeSelector: '.app-dark' },
+      },
+      translation: FRENCH_TRANSLATION,
+    }),
     MessageService,
     ...mockProviders,
   ],

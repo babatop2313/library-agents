@@ -57,6 +57,15 @@ export class LoanTable {
     { initialValue: true },
   );
 
+  /** Préférence « mouvement réduit » : le squelette reste visible, seul le reflet s'arrête. */
+  private readonly reducedMotion = toSignal(
+    this.observer.observe('(prefers-reduced-motion: reduce)').pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  protected readonly skeletonAnimation = computed(() => (this.reducedMotion() ? 'none' : 'wave'));
+  /** Bouton « Rendre » : taille normale (cible tactile ≥ 44 px) sous 768 px. */
+  protected readonly giveBackSize = computed(() => (this.isMedium() ? 'small' : undefined));
+
   /** Nombre de colonnes visibles, pour que les états vide et erreur occupent toute la largeur. */
   protected readonly colspan = computed(() => (this.isLarge() ? 7 : this.isMedium() ? 4 : 2));
 

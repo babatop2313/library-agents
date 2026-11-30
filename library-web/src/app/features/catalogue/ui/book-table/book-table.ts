@@ -62,19 +62,30 @@ export class BookTable {
   readonly borrow = output<Book>();
 
   protected readonly pageSizes = [...PAGE_SIZES];
+  private readonly breakpoints = inject(BreakpointObserver);
   protected readonly mobile = toSignal(
-    inject(BreakpointObserver)
+    this.breakpoints
       .observe('(max-width: 575.98px)')
       .pipe(map((state) => state.matches)),
     { initialValue: false },
   );
 
-  private readonly isMedium = toSignal(
-    inject(BreakpointObserver)
+  protected readonly isMedium = toSignal(
+    this.breakpoints
       .observe('(min-width: 768px)')
       .pipe(map((state) => state.matches)),
     { initialValue: true },
   );
+  /** Préférence « mouvement réduit » : le squelette reste visible, seul le reflet s'arrête. */
+  protected readonly reducedMotion = toSignal(
+    this.breakpoints
+      .observe('(prefers-reduced-motion: reduce)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  /** Bouton « Emprunter » : taille normale (cible tactile) sous 768 px. */
+  protected readonly borrowSize = computed(() => (this.isMedium() ? 'small' : undefined));
+  protected readonly skeletonAnimation = computed(() => (this.reducedMotion() ? 'none' : 'wave'));
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Nombre de colonnes visibles, pour que les états vide et erreur occupent toute la largeur. */

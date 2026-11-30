@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { PrimeNG } from 'primeng/config';
 
 import { appConfig } from './app.config';
 import { routes } from './app.routes';
@@ -70,5 +71,28 @@ describe('appConfig (authentification)', () => {
     expect(login?.canActivate).toHaveLength(1);
     expect(protectedRoot?.canActivateChild).toHaveLength(1);
     expect(routes.find((r) => r.path === '**')?.redirectTo).toBe('');
+  });
+});
+
+/** Thème clair/sombre conçu : PrimeNG est piloté par la classe `.app-dark`, jamais par le seul réglage système. */
+describe('appConfig : thème PrimeNG', () => {
+  it('pilote le mode sombre par la classe .app-dark', async () => {
+    // Given : la vraie configuration ; l'initialiseur d'authentification appelle GET /me
+    TestBed.configureTestingModule({
+      providers: [...appConfig.providers, provideHttpClientTesting()],
+    });
+    const httpTesting = TestBed.inject(HttpTestingController);
+    const init = TestBed.inject(ApplicationInitStatus);
+    httpTesting
+      .expectOne('/api/v1/auth/me')
+      .flush(null, { status: 401, statusText: 'Unauthorized' });
+    await init.donePromise;
+
+    // When
+    const theme = TestBed.inject(PrimeNG).theme();
+
+    // Then
+    expect(theme?.options?.darkModeSelector).toBe('.app-dark');
+    httpTesting.verify();
   });
 });

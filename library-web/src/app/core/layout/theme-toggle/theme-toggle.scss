@@ -1,0 +1,45 @@
+/* Lisible sur le dégradé de l'en-tête dans les deux thèmes : blanc (--app-on-header) sur fond translucide. */
+.theme-toggle {
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  border: 1px solid var(--app-on-header-border);
+  border-radius: var(--p-border-radius-md);
+}
+
+.theme-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--p-border-radius-md) - 2px);
+  background: transparent;
+  color: var(--app-on-header);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--app-on-header-hover);
+  }
+
+  /* L'état sélectionné ne repose pas que sur la couleur : fond plus marqué et anneau intérieur. */
+  &[aria-pressed='true'] {
+    background: var(--app-on-header-selected);
+    box-shadow: inset 0 0 0 1px var(--app-on-header);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-on-header);
+    outline-offset: 2px;
+  }
+}
+
+/* Toucher : cibles d'au moins 44 px sous 768 px. */
+@media (max-width: 767.98px) {
+  .theme-choice {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

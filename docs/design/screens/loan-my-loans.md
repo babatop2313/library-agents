@@ -75,7 +75,7 @@ tout tient sans retour à la ligne. Rien ne change à partir de `sm` (décision 
 | Bandeau de retard | `p-message severity="warn"` (icône `pi pi-exclamation-triangle`), non fermable |
 | Tableau | `p-table` (sans tri, sans pagination), `caption` visuellement masquée « Mes emprunts en cours » |
 | Statut | `p-tag` : « En cours » `severity="info"` ; « En retard » `severity="danger"` avec `icon="pi pi-exclamation-circle"` |
-| Rendre | `p-button label="Rendre" severity="secondary" [outlined]="true" size="small"`, `ariaLabel` explicite, `[loading]` sur la ligne en cours, `[disabled]` sur les autres lignes pendant un retour |
+| Rendre | `p-button label="Rendre" severity="secondary" [outlined]="true"`, `size="small"` à partir de 768 px seulement ; en dessous, taille normale + `styleClass="app-touch-action"` (≥ 44 px), `ariaLabel` explicite, `[loading]` sur la ligne en cours, `[disabled]` sur les autres lignes pendant un retour |
 | Premier chargement | 3 lignes `p-skeleton` dans le corps du tableau |
 | Rechargement (après un retour, « Réessayer ») | `[loading]="true"` de `p-table` (voile + `pi pi-spinner`) sur les lignes existantes |
 | États vide / erreur | modèle `emptymessage` de `p-table` : pastille 64 px + icône 28 px, titre, texte, bouton (identique au catalogue) |
@@ -157,7 +157,7 @@ ne compare jamais de dates.
 - Contrastes (AA, détail dans le design system) : tag info ≈ 5,9:1 ; tag danger ≈ 5,9:1 ; date en retard
   `#b91c1c` sur blanc ≈ 6,5:1 ; « Livre indisponible » `#64748b` sur blanc ≈ 4,8:1 ; bandeau et toasts `warn`
   `{yellow.800}` ≈ 7:1 ; toasts `success` `{green.800}` ≈ 7:1 (surcharges du preset, décision A).
-- Focus visible partout (anneau primaire 2 px ; blanc dans l'en-tête). Zones cliquables ≥ 32 px de haut (bouton `small`).
+- Focus visible partout (anneau primaire 2 px ; blanc dans l'en-tête). Zones cliquables ≥ 32 px de haut (bouton `small` dès 768 px) et ≥ 44 px sous 768 px (taille normale + `.app-touch-action`).
 
 ## 9. Textes
 | Clé | Texte |

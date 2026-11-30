@@ -6,10 +6,11 @@ import { finalize } from 'rxjs';
 
 import { AuthService } from '../../auth/auth.service';
 import { roleLabel, roleSeverity } from '../../auth/role-label';
+import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, ButtonModule, TagModule],
+  imports: [RouterLink, RouterLinkActive, ButtonModule, TagModule, ThemeToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
   styleUrl: './header.scss',

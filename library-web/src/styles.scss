@@ -1,13 +1,37 @@
 :root {
   --app-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --app-header-bg: linear-gradient(90deg, var(--p-primary-600), var(--p-fuchsia-600));
+  /* Texte et filets sur le dégradé de l'en-tête : blanc dans les deux thèmes (contraste AA, voir design system). */
+  --app-on-header: #ffffff;
+  --app-on-header-border: rgb(255 255 255 / 0.55);
+  --app-on-header-hover: rgb(255 255 255 / 0.16);
+  --app-on-header-selected: rgb(255 255 255 / 0.28);
+  /* Nuances propres au projet : clair ici, sombre sous .app-dark. */
+  --app-text-strong: var(--p-surface-900);
+  --app-subtle-bg: var(--p-surface-50);
+  --app-state-bg: var(--p-primary-100);
+  --app-state-fg: var(--p-primary-700);
+  --app-state-error-bg: var(--p-red-50);
+  --app-state-error-fg: var(--p-red-600);
+  --app-danger-text: var(--p-red-700);
+}
+
+.app-dark {
+  --app-header-bg: linear-gradient(90deg, var(--p-primary-700), var(--p-fuchsia-700));
+  --app-text-strong: var(--p-surface-0);
+  --app-subtle-bg: var(--p-surface-800);
+  --app-state-bg: var(--p-primary-900);
+  --app-state-fg: var(--p-primary-200);
+  --app-state-error-bg: var(--p-red-950);
+  --app-state-error-fg: var(--p-red-300);
+  --app-danger-text: var(--p-red-300);
 }
 
 body {
   margin: 0;
   font-family: var(--app-font);
   color: var(--p-text-color);
-  background: var(--p-surface-0);
+  background: var(--p-content-background);
 }
 
 .visually-hidden {
@@ -26,5 +50,12 @@ body {
 @media (max-width: 575.98px) {
   .app-logout .p-button-label {
     display: none;
+  }
+}
+
+/* Cible tactile : l'action principale d'une ligne fait au moins 44 px sous 768 px (posée via styleClass de p-button). */
+@media (max-width: 767.98px) {
+  .app-touch-action {
+    min-height: 2.75rem;
   }
 }

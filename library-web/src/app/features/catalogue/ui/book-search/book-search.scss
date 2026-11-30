@@ -2,6 +2,13 @@
   padding-right: 2.75rem;
 }
 
+/* Le bouton PrimeNG « Effacer la recherche » est le seul : on masque la croix native du navigateur. */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .search-clear {
   position: absolute;
   top: 50%;

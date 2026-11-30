@@ -160,8 +160,8 @@ Appel : `GET /api/v1/books?page=<page URL − 1>&size=<size>&q=<q>` (`q` omis si
 - **Colonne d'action** : seulement si l'utilisateur a le rôle `MEMBER` (aussi en cumul avec `LIBRARIAN` ; absente pour
   un `LIBRARIAN` seul, sans espace réservé). Dernière colonne, en-tête visuellement masqué « Action », largeur 8rem,
   bouton aligné à droite. `colspan` des états vides : 5 au lieu de 4.
-- **Bouton par ligne** : `p-button label="Emprunter" severity="secondary" [outlined]="true" size="small"` (même style
-  que « Rendre »), `ariaLabel` « Emprunter {titre} ». L'action principale de l'écran reste « Ajouter un livre ».
+- **Bouton par ligne** : `p-button label="Emprunter" severity="secondary" [outlined]="true"`, `size="small"` à partir de 768 px et taille normale + `.app-touch-action` (≥ 44 px) en dessous (cible tactile, audit
+  Impeccable du 2026-11-27) ; « Rendre » (Mes emprunts) suit la même règle ; `ariaLabel` « Emprunter {titre} ». L'action principale de l'écran reste « Ajouter un livre ».
 - **Pendant l'appel** : bouton de la ligne en `[loading]` (spinner, libellé conservé), **tous** les autres « Emprunter »
   `[disabled]` ; un clic pendant un emprunt est ignoré (double clic = une requête).
 - **Succès (201)** : toast `success` « Livre emprunté », détail « À rendre au plus tard le {jj/mm/aaaa}. » (`dueOn`,

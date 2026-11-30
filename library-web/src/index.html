@@ -6,6 +6,18 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // Thème appliqué avant le premier rendu (pas de flash) ; même logique que ThemeService.
+    (function () {
+      var mode = 'auto';
+      try { mode = localStorage.getItem('theme') || 'auto'; } catch (e) {}
+      var dark = mode === 'dark' ||
+        (mode !== 'light' && typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      if (dark) { root.classList.add('app-dark'); }
+      root.style.colorScheme = dark ? 'dark' : 'light';
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

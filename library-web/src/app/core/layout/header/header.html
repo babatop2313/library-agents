@@ -24,10 +24,15 @@
         >
       }
     </nav>
-    <div class="ms-auto d-flex align-items-center gap-2 gap-md-3">
+  }
+
+  <app-theme-toggle class="ms-auto" />
+
+  @if (current) {
+    <div class="d-flex align-items-center gap-2 gap-md-3">
       <span class="app-user d-none d-sm-inline">{{ current.email ?? 'Utilisateur connecté' }}</span>
       @for (role of current.roles; track role) {
-        <p-tag styleClass="d-none d-sm-inline-flex" [value]="label(role)" [severity]="severity(role)" />
+        <p-tag [styleClass]="'d-none d-sm-inline-flex app-role-tag app-role-tag-' + severity(role)" [value]="label(role)" [severity]="severity(role)" />
       }
       <p-button
         label="Se déconnecter"

@@ -52,8 +52,9 @@
         <td class="text-end cell-action">
           <p-button
             label="Emprunter"
+            styleClass="app-touch-action"
             severity="secondary"
-            size="small"
+            [size]="borrowSize()"
             [outlined]="true"
             [attr.data-book-id]="book.id"
             [ariaLabel]="borrowLabel(book)"
@@ -69,14 +70,14 @@
     <!-- PrimeNG ajoute aussi ce gabarit pendant un rechargement ([loading]) : lignes squelettes seulement au premier chargement. -->
     @if (status() === 'skeleton') {
       <tr>
-        <td><p-skeleton width="70%" height="1rem" /></td>
-        <td class="d-none d-md-table-cell"><p-skeleton width="60%" height="1rem" /></td>
-        <td class="d-none d-md-table-cell"><p-skeleton width="80%" height="1rem" /></td>
+        <td><p-skeleton [animation]="skeletonAnimation()" width="70%" height="1rem" /></td>
+        <td class="d-none d-md-table-cell"><p-skeleton [animation]="skeletonAnimation()" width="60%" height="1rem" /></td>
+        <td class="d-none d-md-table-cell"><p-skeleton [animation]="skeletonAnimation()" width="80%" height="1rem" /></td>
         <td [class.d-none]="canBorrow()" [class.d-md-table-cell]="canBorrow()">
-          <p-skeleton width="40%" height="1rem" styleClass="ms-auto" />
+          <p-skeleton [animation]="skeletonAnimation()" width="40%" height="1rem" styleClass="ms-auto" />
         </td>
         @if (canBorrow()) {
-          <td><p-skeleton width="4rem" height="2rem" styleClass="ms-auto" /></td>
+          <td><p-skeleton [animation]="skeletonAnimation()" width="4rem" height="2rem" styleClass="ms-auto" /></td>
         }
       </tr>
     }

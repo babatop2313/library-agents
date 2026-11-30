@@ -1,0 +1,14 @@
+<div class="theme-toggle" role="group" [attr.aria-label]="groupLabel()">
+  @for (choice of choices; track choice.mode) {
+    <button
+      type="button"
+      class="theme-choice"
+      [attr.aria-label]="choice.label"
+      [attr.aria-pressed]="mode() === choice.mode"
+      [title]="choice.label"
+      (click)="choose(choice.mode)"
+    >
+      <i [class]="'pi ' + choice.icon" aria-hidden="true"></i>
+    </button>
+  }
+</div>

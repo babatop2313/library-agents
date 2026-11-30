@@ -1,5 +1,5 @@
 {
-  "designSystem": { "status": "validé", "source": "factory", "link": "" },
+  "designSystem": { "status": "validé", "source": "factory", "link": "", "updated": "2026-11-30" },
   "screens": [
     {
       "id": "catalogue-list",
@@ -10,7 +10,7 @@
       "link": "",
       "spec": "screens/catalogue-list.md",
       "mockup": "mockups/catalogue-list.html",
-      "updated": "2026-11-23"
+      "updated": "2026-11-30"
     },
     {
       "id": "catalogue-register-dialog",
@@ -32,7 +32,7 @@
       "link": "",
       "spec": "screens/loan-my-loans.md",
       "mockup": "mockups/loan-my-loans.html",
-      "updated": "2026-11-26"
+      "updated": "2026-11-30"
     }
   ]
 }

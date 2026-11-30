@@ -1,6 +1,22 @@
 .app-header {
   background: var(--app-header-bg);
-  color: var(--p-primary-contrast-color);
+  color: var(--app-on-header);
+  /* Anneau de focus du bouton « Se déconnecter » (secondaire) : blanc, lisible sur le dégradé dans les deux modes. */
+  --p-button-secondary-focus-ring-color: var(--app-on-header);
+  --p-button-secondary-focus-ring-shadow: none;
+}
+
+/*
+ * Pastille de rôle : en sombre, le fond translucide d'Aura se mélange au dégradé (≈ 3,9:1) ;
+ * on le remplace par un fond opaque qui suit le thème. Le p-tag porte lui-même la classe (hôte), donc pas de ::ng-deep.
+ */
+:host-context(.app-dark) .app-role-tag {
+  background: var(--p-content-background);
+  color: var(--p-text-color);
+}
+
+:host-context(.app-dark) .app-role-tag.app-role-tag-info {
+  color: var(--p-primary-color);
 }
 
 .app-title {
@@ -19,14 +35,14 @@
   border-bottom: 3px solid transparent;
 
   &.active {
-    border-bottom-color: #ffffff;
+    border-bottom-color: var(--app-on-header);
   }
 }
 
 .app-title,
 .app-nav-link {
   &:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--app-on-header);
     outline-offset: 2px;
   }
 }
@@ -38,5 +54,12 @@
 @media (min-width: 576px) {
   .app-title {
     font-size: 1.25rem;
+  }
+}
+
+/* Mobile : les éléments passent à la ligne plutôt que de déborder (cibles tactiles de 44 px conservées). */
+@media (max-width: 575.98px) {
+  .app-header {
+    flex-wrap: wrap;
   }
 }
