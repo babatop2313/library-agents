@@ -2,9 +2,9 @@
   "version": 1,
   "title": "Backlog Bibliothèque",
   "source": {
-    "file": "backlog-bibliotheque.xlsx",
+    "file": "backlog-bibliotheque-v2.xlsx",
     "format": "xlsx",
-    "sha256": "d6193d146e25b1e91536f96249bb609948a7564c01b90cc4dd4c145cced1d410",
+    "sha256": "6e26ed31dd3c9443abe8dba18a78745050f959da436346673b859f74132c9bb8",
     "imported": "2026-12-03",
     "updated": "2026-12-03",
     "sheet": "Backlog",
@@ -130,7 +130,7 @@
       "soThat": "l'emporter chez moi",
       "description": "",
       "criteria": [
-        "5 prêts en cours au maximum par adhérent",
+        "3 prêts en cours au maximum par adhérent",
         "durée du prêt : 21 jours",
         "refus si l'adhérent a un retard en cours"
       ],
@@ -143,7 +143,7 @@
       "status": "à faire",
       "slug": "bib-04-emprunter-un-livre",
       "sourceRef": "Backlog!7",
-      "notes": "Fait en partie dans feature/loan. Écarts avec les règles métier : le fichier indique 5 prêts au maximum et une durée de 21 jours ; CLAUDE.md fait foi : RM-01 (3 emprunts actifs au maximum) et RM-03 (14 jours)."
+      "notes": "Fait en partie dans feature/loan. Écart avec les règles métier : le fichier indique une durée de prêt de 21 jours ; CLAUDE.md fait foi : RM-03 (14 jours)."
     },
     {
       "id": "BIB-05",
@@ -243,7 +243,9 @@
       "iWant": "prolonger l'adhésion d'un an",
       "soThat": "que l'adhérent continue d'emprunter",
       "description": "",
-      "criteria": [],
+      "criteria": [
+        "nouvelle date de fin = ancienne date de fin + 1 an"
+      ],
       "priority": "basse",
       "estimate": "2",
       "dependsOn": [
@@ -295,8 +297,31 @@
         "BIB-10"
       ],
       "scope": "both",
-      "status": "à faire",
+      "status": "retirée",
       "slug": "bib-11-annuler-une-reservation",
+      "sourceRef": "Backlog!14",
+      "notes": ""
+    },
+    {
+      "id": "BIB-17",
+      "module": "reservations",
+      "title": "Retirer une réservation",
+      "asA": "bibliothécaire",
+      "iWant": "remettre à l'adhérent le livre réservé",
+      "soThat": "clore la réservation",
+      "description": "",
+      "criteria": [
+        "la réservation passe à « retirée »",
+        "un prêt est créé automatiquement"
+      ],
+      "priority": "moyenne",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-10"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-17-retirer-une-reservation",
       "sourceRef": "Backlog!14",
       "notes": ""
     },
@@ -357,7 +382,7 @@
         "période au choix (mois, trimestre, année)",
         "export CSV"
       ],
-      "priority": "basse",
+      "priority": "moyenne",
       "estimate": "8",
       "dependsOn": [
         "BIB-05"
@@ -377,6 +402,14 @@
       "added": 14,
       "changed": 0,
       "removed": 0
+    },
+    {
+      "date": "2026-12-03",
+      "action": "mise à jour",
+      "file": "backlog-bibliotheque-v2.xlsx",
+      "added": 1,
+      "changed": 3,
+      "removed": 1
     }
   ]
 }
