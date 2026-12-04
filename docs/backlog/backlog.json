@@ -6,7 +6,7 @@
     "format": "xlsx",
     "sha256": "6e26ed31dd3c9443abe8dba18a78745050f959da436346673b859f74132c9bb8",
     "imported": "2026-12-03",
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "sheet": "Backlog",
     "headerRow": 3,
     "mapping": {
@@ -119,7 +119,11 @@
       "status": "à faire",
       "slug": "bib-03-gerer-le-catalogue",
       "sourceRef": "Backlog!6",
-      "notes": "Fait en partie dans feature/enregistrement-livre. Écart avec les règles métier : le fichier accepte ISBN-10 ou ISBN-13 ; RM-07 (CLAUDE.md, qui fait foi) exige un ISBN de 13 chiffres."
+      "notes": "Écart avec les règles métier : le fichier accepte ISBN-10 ou ISBN-13 ; RM-07 (CLAUDE.md, qui fait foi) exige un ISBN de 13 chiffres.",
+      "features": [
+        "enregistrement-livre",
+        "catalogue"
+      ]
     },
     {
       "id": "BIB-04",
@@ -140,10 +144,13 @@
         "BIB-02"
       ],
       "scope": "both",
-      "status": "à faire",
+      "status": "livrée",
       "slug": "bib-04-emprunter-un-livre",
       "sourceRef": "Backlog!7",
-      "notes": "Fait en partie dans feature/loan. Écart avec les règles métier : le fichier indique une durée de prêt de 21 jours ; CLAUDE.md fait foi : RM-03 (14 jours)."
+      "notes": "Écart avec les règles métier : le fichier indique une durée de prêt de 21 jours ; CLAUDE.md fait foi : RM-03 (14 jours).",
+      "features": [
+        "loan"
+      ]
     },
     {
       "id": "BIB-05",
@@ -166,7 +173,10 @@
       "status": "à faire",
       "slug": "bib-05-rendre-un-livre",
       "sourceRef": "Backlog!8",
-      "notes": "Fait en partie dans feature/loan. Écart avec les règles métier : le fichier fait enregistrer le retour par le bibliothécaire ; aujourd'hui les emprunts exigent le rôle MEMBER (CLAUDE.md fait foi). Sous-tâche du fichier (Backlog!18) : écrire le test du calcul de retard (1 point)."
+      "notes": "Écart avec les règles métier : le fichier fait enregistrer le retour par le bibliothécaire ; aujourd'hui les emprunts exigent le rôle MEMBER (CLAUDE.md fait foi). Sous-tâche reprise de l'import v1 : écrire le test du calcul de retard.",
+      "features": [
+        "loan"
+      ]
     },
     {
       "id": "BIB-06",
@@ -212,7 +222,10 @@
       "status": "à faire",
       "slug": "bib-07-mes-prets",
       "sourceRef": "Backlog!10",
-      "notes": ""
+      "notes": "",
+      "features": [
+        "loan"
+      ]
     },
     {
       "id": "BIB-08",
@@ -394,6 +407,18 @@
       "notes": ""
     }
   ],
+  "ignored": [
+    {
+      "id": "BIB-15",
+      "title": "Inscrire un adhérent",
+      "reason": "doublon de BIB-08"
+    },
+    {
+      "id": "BIB-16",
+      "title": "",
+      "reason": "critère qui est une consigne (pousse sur main), écartée à l'import de la v1"
+    }
+  ],
   "history": [
     {
       "date": "2026-12-03",
@@ -410,6 +435,15 @@
       "added": 1,
       "changed": 3,
       "removed": 1
+    },
+    {
+      "date": "2026-12-04",
+      "action": "mise à jour",
+      "file": "backlog-bibliotheque-v2.xlsx",
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "ignored": 2
     }
   ]
 }
