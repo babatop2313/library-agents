@@ -374,5 +374,5 @@ Ordre : backend d'abord
 | Partie | État | Branche |
 |---|---|---|
 | Backend | terminé — 2026-11-25 | feature/loan |
-| Frontend | à faire | feature/loan |
+| Frontend | terminé — 2026-11-27 (fusionné, e604c3a) | feature/loan |
 Design : <rempli à l'étape 4>
