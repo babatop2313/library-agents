@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "title": "Backlog Bibliothèque",
+  "source": {
+    "file": "backlog-bibliotheque-v2.xlsx",
+    "format": "xlsx",
+    "sha256": "6e26ed31dd3c9443abe8dba18a78745050f959da436346673b859f74132c9bb8",
+    "imported": "2026-12-03",
+    "updated": "2026-12-03",
+    "sheet": "Backlog",
+    "headerRow": 3,
+    "mapping": {
+      "id": "ID",
+      "module": "Epic",
+      "title": "Titre",
+      "asA": "En tant que",
+      "iWant": "Je veux",
+      "soThat": "Afin de",
+      "criteria": "Critères d'acceptation",
+      "priority": "Priorité",
+      "estimate": "Points",
+      "dependsOn": "Dépend de"
+    }
+  },
+  "modules": [
+    {
+      "id": "catalogue",
+      "name": "Catalogue",
+      "description": ""
+    },
+    {
+      "id": "prets",
+      "name": "Prêts",
+      "description": ""
+    },
+    {
+      "id": "adherents",
+      "name": "Adhérents",
+      "description": ""
+    },
+    {
+      "id": "reservations",
+      "name": "Réservations",
+      "description": ""
+    },
+    {
+      "id": "notifications",
+      "name": "Notifications",
+      "description": ""
+    },
+    {
+      "id": "statistiques",
+      "name": "Statistiques",
+      "description": ""
+    }
+  ],
+  "stories": [
+    {
+      "id": "BIB-01",
+      "module": "catalogue",
+      "title": "Rechercher un livre",
+      "asA": "lecteur",
+      "iWant": "chercher un livre par titre, auteur ou ISBN",
+      "soThat": "trouver rapidement un ouvrage",
+      "description": "",
+      "criteria": [
+        "recherche insensible aux accents et à la casse",
+        "résultats paginés (20 par page)",
+        "tri par pertinence puis par titre"
+      ],
+      "priority": "haute",
+      "estimate": "5",
+      "dependsOn": [],
+      "scope": "both",
+      "status": "livrée",
+      "slug": "bib-01-rechercher-un-livre",
+      "sourceRef": "Backlog!4",
+      "notes": ""
+    },
+    {
+      "id": "BIB-02",
+      "module": "catalogue",
+      "title": "Consulter la fiche d'un livre",
+      "asA": "lecteur",
+      "iWant": "voir la fiche détaillée d'un livre",
+      "soThat": "savoir s'il est disponible",
+      "description": "",
+      "criteria": [
+        "titre, auteurs, éditeur, année, résumé",
+        "nombre d'exemplaires disponibles / total"
+      ],
+      "priority": "haute",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-01"
+      ],
+      "scope": "both",
+      "status": "livrée",
+      "slug": "bib-02-consulter-la-fiche-d-un-livre",
+      "sourceRef": "Backlog!5",
+      "notes": ""
+    },
+    {
+      "id": "BIB-03",
+      "module": "catalogue",
+      "title": "Gérer le catalogue",
+      "asA": "bibliothécaire",
+      "iWant": "ajouter, modifier et archiver un livre et ses exemplaires",
+      "soThat": "tenir le fonds à jour",
+      "description": "",
+      "criteria": [
+        "ISBN unique et valide (ISBN-10 ou ISBN-13)",
+        "un livre avec des prêts en cours ne peut pas être archivé"
+      ],
+      "priority": "moyenne",
+      "estimate": "8",
+      "dependsOn": [],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-03-gerer-le-catalogue",
+      "sourceRef": "Backlog!6",
+      "notes": "Fait en partie dans feature/enregistrement-livre. Écart avec les règles métier : le fichier accepte ISBN-10 ou ISBN-13 ; RM-07 (CLAUDE.md, qui fait foi) exige un ISBN de 13 chiffres."
+    },
+    {
+      "id": "BIB-04",
+      "module": "prets",
+      "title": "Emprunter un livre",
+      "asA": "adhérent",
+      "iWant": "emprunter un exemplaire disponible",
+      "soThat": "l'emporter chez moi",
+      "description": "",
+      "criteria": [
+        "3 prêts en cours au maximum par adhérent",
+        "durée du prêt : 21 jours",
+        "refus si l'adhérent a un retard en cours"
+      ],
+      "priority": "haute",
+      "estimate": "5",
+      "dependsOn": [
+        "BIB-02"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-04-emprunter-un-livre",
+      "sourceRef": "Backlog!7",
+      "notes": "Fait en partie dans feature/loan. Écart avec les règles métier : le fichier indique une durée de prêt de 21 jours ; CLAUDE.md fait foi : RM-03 (14 jours)."
+    },
+    {
+      "id": "BIB-05",
+      "module": "prets",
+      "title": "Rendre un livre",
+      "asA": "bibliothécaire",
+      "iWant": "enregistrer le retour d'un exemplaire",
+      "soThat": "le remettre en circulation",
+      "description": "",
+      "criteria": [
+        "l'exemplaire redevient disponible",
+        "le retard éventuel est calculé en jours"
+      ],
+      "priority": "haute",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-04"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-05-rendre-un-livre",
+      "sourceRef": "Backlog!8",
+      "notes": "Fait en partie dans feature/loan. Écart avec les règles métier : le fichier fait enregistrer le retour par le bibliothécaire ; aujourd'hui les emprunts exigent le rôle MEMBER (CLAUDE.md fait foi). Sous-tâche du fichier (Backlog!18) : écrire le test du calcul de retard (1 point)."
+    },
+    {
+      "id": "BIB-06",
+      "module": "prets",
+      "title": "Prolonger un prêt",
+      "asA": "adhérent",
+      "iWant": "prolonger un prêt une fois",
+      "soThat": "garder le livre plus longtemps",
+      "description": "",
+      "criteria": [
+        "une seule prolongation de 14 jours",
+        "impossible si le livre est réservé ou en retard"
+      ],
+      "priority": "moyenne",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-04"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-06-prolonger-un-pret",
+      "sourceRef": "Backlog!9",
+      "notes": "Écart avec les règles métier : le fichier prévoit une prolongation de 14 jours, refusée aussi si le livre est réservé ; CLAUDE.md fait foi : RM-06 (une seule prolongation de 7 jours, si l'emprunt n'est pas en retard)."
+    },
+    {
+      "id": "BIB-07",
+      "module": "prets",
+      "title": "Mes prêts",
+      "asA": "adhérent",
+      "iWant": "voir mes prêts en cours et passés",
+      "soThat": "suivre mes dates de retour",
+      "description": "",
+      "criteria": [
+        "prêts en retard mis en évidence",
+        "historique sur 12 mois"
+      ],
+      "priority": "moyenne",
+      "estimate": "2",
+      "dependsOn": [
+        "BIB-04"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-07-mes-prets",
+      "sourceRef": "Backlog!10",
+      "notes": ""
+    },
+    {
+      "id": "BIB-08",
+      "module": "adherents",
+      "title": "Inscrire un adhérent",
+      "asA": "bibliothécaire",
+      "iWant": "créer la fiche d'un adhérent",
+      "soThat": "lui permettre d'emprunter",
+      "description": "",
+      "criteria": [
+        "e-mail unique",
+        "adhésion valable 1 an"
+      ],
+      "priority": "haute",
+      "estimate": "5",
+      "dependsOn": [],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-08-inscrire-un-adherent",
+      "sourceRef": "Backlog!11",
+      "notes": ""
+    },
+    {
+      "id": "BIB-09",
+      "module": "adherents",
+      "title": "Renouveler une adhésion",
+      "asA": "bibliothécaire",
+      "iWant": "prolonger l'adhésion d'un an",
+      "soThat": "que l'adhérent continue d'emprunter",
+      "description": "",
+      "criteria": [
+        "nouvelle date de fin = ancienne date de fin + 1 an"
+      ],
+      "priority": "basse",
+      "estimate": "2",
+      "dependsOn": [
+        "BIB-08"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-09-renouveler-une-adhesion",
+      "sourceRef": "Backlog!12",
+      "notes": ""
+    },
+    {
+      "id": "BIB-10",
+      "module": "reservations",
+      "title": "Réserver un livre indisponible",
+      "asA": "adhérent",
+      "iWant": "réserver un livre dont tous les exemplaires sont prêtés",
+      "soThat": "être prévenu à son retour",
+      "description": "",
+      "criteria": [
+        "file d'attente par ordre de réservation",
+        "réservation gardée 3 jours après le retour"
+      ],
+      "priority": "moyenne",
+      "estimate": "5",
+      "dependsOn": [
+        "BIB-04"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-10-reserver-un-livre-indisponible",
+      "sourceRef": "Backlog!13",
+      "notes": ""
+    },
+    {
+      "id": "BIB-11",
+      "module": "reservations",
+      "title": "Annuler une réservation",
+      "asA": "adhérent",
+      "iWant": "annuler ma réservation",
+      "soThat": "libérer ma place",
+      "description": "",
+      "criteria": [
+        "le suivant dans la file passe en tête"
+      ],
+      "priority": "basse",
+      "estimate": "1",
+      "dependsOn": [
+        "BIB-10"
+      ],
+      "scope": "both",
+      "status": "retirée",
+      "slug": "bib-11-annuler-une-reservation",
+      "sourceRef": "Backlog!14",
+      "notes": ""
+    },
+    {
+      "id": "BIB-17",
+      "module": "reservations",
+      "title": "Retirer une réservation",
+      "asA": "bibliothécaire",
+      "iWant": "remettre à l'adhérent le livre réservé",
+      "soThat": "clore la réservation",
+      "description": "",
+      "criteria": [
+        "la réservation passe à « retirée »",
+        "un prêt est créé automatiquement"
+      ],
+      "priority": "moyenne",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-10"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-17-retirer-une-reservation",
+      "sourceRef": "Backlog!14",
+      "notes": ""
+    },
+    {
+      "id": "BIB-12",
+      "module": "notifications",
+      "title": "Rappel avant échéance",
+      "asA": "adhérent",
+      "iWant": "recevoir un e-mail 3 jours avant la date de retour",
+      "soThat": "éviter les retards",
+      "description": "",
+      "criteria": [
+        "envoi quotidien par traitement planifié",
+        "aucun e-mail si le prêt est déjà rendu"
+      ],
+      "priority": "moyenne",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-04"
+      ],
+      "scope": "back",
+      "status": "à faire",
+      "slug": "bib-12-rappel-avant-echeance",
+      "sourceRef": "Backlog!15",
+      "notes": ""
+    },
+    {
+      "id": "BIB-13",
+      "module": "notifications",
+      "title": "Relance des retards",
+      "asA": "bibliothécaire",
+      "iWant": "relancer automatiquement les adhérents en retard",
+      "soThat": "récupérer les livres",
+      "description": "",
+      "criteria": [
+        "relance à J+1, J+7 et J+14"
+      ],
+      "priority": "basse",
+      "estimate": "3",
+      "dependsOn": [
+        "BIB-12"
+      ],
+      "scope": "back",
+      "status": "à faire",
+      "slug": "bib-13-relance-des-retards",
+      "sourceRef": "Backlog!16",
+      "notes": ""
+    },
+    {
+      "id": "BIB-14",
+      "module": "statistiques",
+      "title": "Tableau de bord des prêts",
+      "asA": "bibliothécaire",
+      "iWant": "voir les livres les plus empruntés et le taux de retard",
+      "soThat": "piloter le fonds",
+      "description": "",
+      "criteria": [
+        "période au choix (mois, trimestre, année)",
+        "export CSV"
+      ],
+      "priority": "moyenne",
+      "estimate": "8",
+      "dependsOn": [
+        "BIB-05"
+      ],
+      "scope": "both",
+      "status": "à faire",
+      "slug": "bib-14-tableau-de-bord-des-prets",
+      "sourceRef": "Backlog!17",
+      "notes": ""
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-03",
+      "action": "import",
+      "file": "backlog-bibliotheque.xlsx",
+      "added": 14,
+      "changed": 0,
+      "removed": 0
+    },
+    {
+      "date": "2026-12-03",
+      "action": "mise à jour",
+      "file": "backlog-bibliotheque-v2.xlsx",
+      "added": 1,
+      "changed": 3,
+      "removed": 1
+    }
+  ]
+}
